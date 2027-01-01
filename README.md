@@ -1,9 +1,13 @@
 # Playground
 
-這個專案用來探索如何在同一個 Monorepo 中開發與維護多語言微服務。
+Playground explores how to develop and maintain microservices written in multiple programming languages in a single monorepo.
 
-## 設計方向
+## Design principles
 
-- 依業務領域組織服務，明確劃分資料所有權。
-- 以 API 與事件契約定義服務之間的互動。
-- 保留各語言的原生工具鏈，讓每個服務都能獨立建置、測試與部署。
+- Organize services by business domain and define which service owns each dataset.
+- Use API and event contracts to specify how services interact.
+- Keep each language's native toolchain so teams can build, test, and deploy each service independently.
+
+## Language convention
+
+Use English for file and directory names, code identifiers, comments, documentation, tests, configuration descriptions, log messages, and error messages. Write commit messages and pull requests in English as well.
