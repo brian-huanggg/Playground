@@ -3,6 +3,7 @@ package adapters
 import (
 	"encoding/json"
 	"errors"
+	"io"
 	"log/slog"
 	"net/http"
 
@@ -21,7 +22,10 @@ func NewHandler(place application.PlaceOrder, log *slog.Logger) http.Handler {
 	mux.HandleFunc("POST /v1/orders", func(w http.ResponseWriter, r *http.Request) {
 		var order domain.Order
 		body := http.MaxBytesReader(w, r.Body, maxBodyBytes)
-		if err := json.NewDecoder(body).Decode(&order); err != nil {
+		decoder := json.NewDecoder(body)
+		err := decoder.Decode(&order)
+		// Nothing may follow the order, and the whole body must fit the limit.
+		if err != nil || decoder.Decode(&struct{}{}) != io.EOF {
 			http.Error(w, "invalid JSON", http.StatusBadRequest)
 			return
 		}

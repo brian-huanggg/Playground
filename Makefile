@@ -22,6 +22,8 @@ test-libs:
 
 check: boundaries lint test build
 
+demo: SHELL := bash
+demo: .SHELLFLAGS := -o pipefail -c
 demo:
 	@echo '{"customerId":"c-1","amountCents":1200,"currency":"TWD"}' \
 	  | go run ./domains/ordering/services/order-api/cmd/order-api -once \

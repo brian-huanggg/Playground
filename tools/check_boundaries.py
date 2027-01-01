@@ -12,6 +12,10 @@ GO_MODULE = "github.com/brian-huanggg/playground/"
 SKIP = {"node_modules", "__pycache__", "bin"}
 QUOTED = re.compile(r'"([^"\n]+)"')
 GO_IMPORT = re.compile(r'^import\s*(?:\((.*?)^\)|(?:[\w.]+\s+)?("[^"]+"))', re.M | re.S)
+# Strings are matched too, so that "//" inside one is not taken for a comment.
+TS_STRING_OR_COMMENT = re.compile(
+    r'''("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|//[^\n]*|/\*.*?\*/''', re.S
+)
 TS_IMPORT = re.compile(r'''(?:\bfrom|\bimport|\brequire)\s*\(?\s*["']([^"'\n]+)["']''')
 
 
@@ -33,10 +37,10 @@ def allowed(source: str, target: str) -> bool:
     src, dst = unit(source), unit(target)
     if src is None or dst is None or src == dst:
         return True
+    if src[0] in ("libs", "contracts"):
+        return dst[0] == src[0]
     if dst[0] == "contracts":
         return True
-    if src[0] == "contracts":
-        return False
     if dst[0] == "libs":
         return True
     if dst[0] == "domain-lib":
@@ -50,14 +54,14 @@ def python_packages(root: Path) -> dict[str, str]:
     return {
         init.parent.name: init.parent.relative_to(root).as_posix()
         for init in root.glob("**/src/*/__init__.py")
-        if not SKIP.intersection(init.parts)
+        if not SKIP.intersection(init.relative_to(root).parts)
     }
 
 
 def npm_packages(root: Path) -> dict[str, str]:
     found = {}
     for manifest in root.glob("**/package.json"):
-        if not SKIP.intersection(manifest.parts) and manifest.parent != root:
+        if not SKIP.intersection(manifest.relative_to(root).parts) and manifest.parent != root:
             match = re.search(r'"name"\s*:\s*"([^"]+)"', manifest.read_text())
             if match:
                 found[match[1]] = manifest.parent.relative_to(root).as_posix()
@@ -84,7 +88,8 @@ def imports(file: Path, rel: str, py: dict[str, str], npm: dict[str, str]):
                 if name.split(".")[0] in py:
                     yield py[name.split(".")[0]]
     else:
-        for name in TS_IMPORT.findall(text):
+        code = TS_STRING_OR_COMMENT.sub(lambda m: m[1] or " ", text)
+        for name in TS_IMPORT.findall(code):
             if name.startswith("."):
                 yield os.path.normpath(f"{os.path.dirname(rel)}/{name}").replace(os.sep, "/")
             else:

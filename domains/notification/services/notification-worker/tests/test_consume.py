@@ -22,6 +22,18 @@ class ConsumeTest(unittest.TestCase):
             self.assertEqual(consume(["nope", incomplete, good], out), 2)
         self.assertIn("o-123", out.getvalue())
 
+    def test_rejects_values_outside_the_contract(self):
+        example = json.loads(EXAMPLE.read_text())
+        bad = [
+            json.dumps(example | change)
+            for change in ({"amountCents": -5}, {"customerId": ""}, {"currency": "twd"})
+        ]
+        bad += ["9" * 5000, "[" * 100_000]
+        out = io.StringIO()
+        with self.assertLogs("notification-worker"):
+            self.assertEqual(consume(bad, out), len(bad))
+        self.assertEqual(out.getvalue(), "")
+
 
 if __name__ == "__main__":
     unittest.main()

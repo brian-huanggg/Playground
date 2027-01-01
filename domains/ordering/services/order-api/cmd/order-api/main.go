@@ -44,6 +44,7 @@ func main() {
 		Addr:              addr,
 		Handler:           adapters.NewHandler(place, log),
 		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
 	}
 	log.Info("listening", "addr", addr)
 	if err := server.ListenAndServe(); err != nil {

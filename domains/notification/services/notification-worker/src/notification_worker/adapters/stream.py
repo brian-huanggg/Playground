@@ -5,7 +5,7 @@ import logging
 from collections.abc import Iterable
 from typing import TextIO
 
-from ..domain.notification import InvalidEvent, from_order_placed
+from ..domain.notification import from_order_placed
 
 log = logging.getLogger("notification-worker")
 
@@ -16,7 +16,8 @@ def consume(lines: Iterable[str], out: TextIO) -> int:
     for line in lines:
         try:
             note = from_order_placed(json.loads(line))
-        except (json.JSONDecodeError, InvalidEvent) as error:
+        # ValueError covers bad JSON, oversized integers and InvalidEvent.
+        except (ValueError, RecursionError) as error:
             log.error("rejected event: %s", error)
             rejected += 1
             continue

@@ -1,5 +1,6 @@
 """Turns ordering events into customer notifications."""
 
+import re
 from dataclasses import dataclass
 
 REQUIRED = {"orderId": str, "customerId": str, "amountCents": int, "currency": str}
@@ -22,6 +23,12 @@ def from_order_placed(event: object) -> Notification:
     for name, kind in REQUIRED.items():
         if type(event.get(name)) is not kind:
             raise InvalidEvent(f"{name} is missing or not {kind.__name__}")
+    if not (event["orderId"] and event["customerId"]):
+        raise InvalidEvent("orderId and customerId must not be empty")
+    if event["amountCents"] < 1:
+        raise InvalidEvent("amountCents must be positive")
+    if not re.fullmatch(r"[A-Z]{3}", event["currency"]):
+        raise InvalidEvent("currency must be a three-letter code")
     amount = f"{event['amountCents'] // 100}.{event['amountCents'] % 100:02d}"
     return Notification(
         customer_id=event["customerId"],

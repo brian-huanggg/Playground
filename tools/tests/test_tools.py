@@ -32,6 +32,17 @@ class BoundaryTest(unittest.TestCase):
         source = 'import x from "../../other/src/x.ts";\n'
         self.assertEqual(len(self.check({"apps/one/src/a.ts": source})), 1)
 
+    def test_shared_lib_may_not_import_contracts(self):
+        source = f'package lib\n\nimport "{GO_MODULE}contracts/gen/order"\n'
+        self.assertEqual(len(self.check({"libs/go/x/x.go": source})), 1)
+
+    def test_ts_comments_are_not_imports(self):
+        target = '"../../other/src/x.ts"'
+        comments = f"// import x from {target};\n/* import y from {target}; */\n"
+        self.assertEqual(self.check({"apps/one/src/a.ts": comments}), [])
+        after_url = f'const u = "http://h"; import x from {target};\n'
+        self.assertEqual(len(self.check({"apps/one/src/a.ts": after_url})), 1)
+
     def test_domain_lib_is_private_to_its_domain(self):
         source = f'package main\n\nimport "{GO_MODULE}domains/a/libs/money"\n'
         self.assertEqual(self.check({"domains/a/services/one/main.go": source}), [])
