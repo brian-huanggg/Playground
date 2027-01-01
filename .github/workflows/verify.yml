@@ -20,7 +20,8 @@ jobs:
       - run: task e2e
       - name: Verify failure handling
         run: |
-          docker compose stop inventory-api
+          docker compose pause inventory-api
           python3 tests/e2e/check.py --offline
+          docker compose unpause inventory-api
       - if: always()
         run: docker compose down

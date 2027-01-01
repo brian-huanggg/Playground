@@ -36,8 +36,9 @@ python3 -m pip install -r requirements-dev.txt
 task verify
 task up
 task e2e
-docker compose stop inventory-api
+docker compose pause inventory-api
 python3 tests/e2e/check.py --offline
+docker compose unpause inventory-api
 task down
 ```
 
