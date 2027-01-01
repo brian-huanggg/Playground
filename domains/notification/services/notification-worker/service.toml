@@ -1,0 +1,5 @@
+name = "notification-worker"
+owner = "notification-team"
+tier = 2
+data_classification = "internal"
+depends_on = ["contracts/events/order"]

@@ -1,0 +1,5 @@
+name = "web-bff"
+owner = "web-team"
+tier = 1
+data_classification = "internal"
+depends_on = ["contracts/openapi"]

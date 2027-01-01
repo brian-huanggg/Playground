@@ -1,0 +1,9 @@
+{
+  "name": "playground",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "^5"
+  }
+}

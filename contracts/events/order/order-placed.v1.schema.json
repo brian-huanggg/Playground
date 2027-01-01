@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrderPlaced v1",
+  "type": "object",
+  "required": ["type", "orderId", "customerId", "amountCents", "currency"],
+  "properties": {
+    "type": { "const": "order.placed.v1" },
+    "orderId": { "type": "string", "minLength": 1 },
+    "customerId": { "type": "string", "minLength": 1 },
+    "amountCents": { "type": "integer", "minimum": 1 },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+  }
+}

@@ -1,0 +1,5 @@
+name = "order-api"
+owner = "ordering-team"
+tier = 1
+data_classification = "internal"
+depends_on = ["libs/go/observability", "contracts/openapi", "contracts/events/order"]

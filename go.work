@@ -1,0 +1,6 @@
+go 1.25
+
+use (
+	./domains/ordering/services/order-api
+	./libs/go/observability
+)
