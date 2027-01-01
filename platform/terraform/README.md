@@ -1,1 +1,1 @@
-可重用模組放 `modules/`，各環境的組合放 `live/<env>/`。State 與密鑰不進 repo。
+Reusable modules go in `modules/`, per-environment compositions in `live/<env>/`. State and secrets never enter the repository.

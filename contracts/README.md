@@ -1,8 +1,10 @@
 # Contracts
 
-服務之間唯一的共同依據。這裡不放實作。
+The only thing services share with each other. No implementation lives here.
 
-- `openapi/`：同步 HTTP API。
-- `events/`：非同步事件，每個事件附一份 `.example.json`，生產者與消費者的測試都讀它。
+- `openapi/`: synchronous HTTP APIs.
+- `events/`: asynchronous events. Each event ships with an `.example.json` that
+  both producer and consumer tests read.
 
-相容性規則：同一版本只能新增選填欄位；刪除、改名、改型別要開新版本（`v2`）。
+Compatibility: within a version, only optional fields may be added. Removing,
+renaming or retyping a field requires a new version (`v2`).

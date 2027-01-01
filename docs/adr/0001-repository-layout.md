@@ -1,30 +1,34 @@
-# ADR 0001：Monorepo 結構與依賴規則
+# ADR 0001: Monorepo layout and dependency rules
 
-狀態：已採用
+Status: accepted
 
-## 決定
+## Decision
 
-頂層按角色與所有權分，不按語言分。語言只是服務的實作細節。
+The top level is organised by role and ownership, not by language. Language is
+an implementation detail of a service.
 
-## 依賴規則（`tools/check_boundaries.py` 強制）
+## Dependency rules (enforced by `tools/check_boundaries.py`)
 
-| 從 | 可以依賴 |
+| From | May depend on |
 |---|---|
-| 服務、app | 自己、同領域 libs、`libs/`、`contracts/` |
-| 領域 libs | 自己、同領域其他 libs、`libs/`、`contracts/` |
+| Service, app | Itself, libs of the same domain, `libs/`, `contracts/` |
+| Domain lib | Itself, other libs of the same domain, `libs/`, `contracts/` |
 | `libs/` | `libs/` |
 | `contracts/` | `contracts/` |
 
-服務之間只透過 API 或事件溝通，各自擁有自己的資料。
+Services communicate only through APIs or events, and each owns its data.
 
-檢查範圍是 `service.toml` 的 `depends_on` 與 Go / Python / TS 的 import。
-它看不到執行期用字串組出的路徑或 Dockerfile 的 `COPY`，這些靠 code review。
+The check covers `depends_on` in `service.toml` and Go / Python / TS imports.
+It cannot see paths assembled at runtime or `COPY` lines in a Dockerfile; code
+review covers those.
 
-## 建置工具
+## Build tooling
 
-先用各語言原生工具加 `make`，CI 依 `depends_on` 只建受影響的服務。
-服務數量或建置時間大到撐不住時，再評估 Nx 或 Bazel。
+Start with each language's native tools plus `make`; CI builds only the services
+affected according to `depends_on`. Reconsider Nx or Bazel when the number of
+services or the build time outgrows this.
 
-## 共用程式庫
+## Shared libraries
 
-至少兩個使用者才放進 `libs/`。例外：`libs/go/observability` 是骨架的示範。
+Code moves into `libs/` once it has at least two users. Exception:
+`libs/go/observability` is there to demonstrate the skeleton.

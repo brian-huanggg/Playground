@@ -1,1 +1,1 @@
-每個 tier 1 服務一份 `<服務名>.md`：告警意義、處置步驟、回滾方式。
+One `<service-name>.md` per tier 1 service: what each alert means, how to respond and how to roll back.
