@@ -1,0 +1,19 @@
+version: '3'
+tasks:
+  build:
+    cmds:
+    - python3 -m compileall -q server.py
+  test:
+    cmds:
+    - python3 -m unittest
+  lint:
+    cmds:
+    - ruff check .
+  run:
+    cmds:
+    - python3 server.py
+  verify:
+    cmds:
+    - task: lint
+    - task: test
+    - task: build

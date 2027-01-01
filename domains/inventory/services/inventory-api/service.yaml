@@ -1,0 +1,7 @@
+consumes: []
+domain: inventory
+language: go
+name: inventory-api
+port: 8081
+provides:
+- inventory-api.v1

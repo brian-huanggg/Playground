@@ -1,0 +1,26 @@
+version: '3'
+
+includes:
+  inventory:
+    taskfile: ./domains/inventory/services/inventory-api/Taskfile.yml
+    dir: ./domains/inventory/services/inventory-api
+  order:
+    taskfile: ./domains/ordering/services/order-api/Taskfile.yml
+    dir: ./domains/ordering/services/order-api
+
+tasks:
+  verify:
+    desc: Check metadata, contracts and both services
+    cmds:
+      - python3 tools/validate.py
+      - task: inventory:verify
+      - task: order:verify
+  up:
+    desc: Build and start the demo
+    cmds: [docker compose up --build -d]
+  e2e:
+    desc: Check the running services against their contracts
+    cmds: [python3 tests/e2e/check.py]
+  down:
+    desc: Remove the demo containers and network
+    cmds: [docker compose down]

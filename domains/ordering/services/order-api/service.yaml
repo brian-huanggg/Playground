@@ -1,0 +1,8 @@
+consumes:
+- inventory-api.v1
+domain: ordering
+language: python
+name: order-api
+port: 8080
+provides:
+- order-api.v1

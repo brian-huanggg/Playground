@@ -1,0 +1,20 @@
+openapi: 3.1.0
+info:
+  title: inventory-api
+  version: 1.0.0
+paths:
+  /v1/stock/demo:
+    get:
+      responses:
+        '200':
+          description: Demo stock count
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - available
+                properties:
+                  available:
+                    type: integer
+                    minimum: 0

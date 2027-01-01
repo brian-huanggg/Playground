@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info:
+  title: order-api
+  version: 1.0.0
+paths:
+  /v1/eligibility/demo:
+    get:
+      responses:
+        '200':
+          description: Demo order eligibility
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - orderable
+                properties:
+                  orderable:
+                    type: boolean
+        '503':
+          description: Inventory unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - error
+                properties:
+                  error:
+                    type: string

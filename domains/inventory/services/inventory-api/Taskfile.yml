@@ -1,0 +1,19 @@
+version: '3'
+tasks:
+  build:
+    cmds:
+    - go build ./...
+  test:
+    cmds:
+    - go test ./...
+  lint:
+    cmds:
+    - go vet ./...
+  run:
+    cmds:
+    - go run .
+  verify:
+    cmds:
+    - task: lint
+    - task: test
+    - task: build

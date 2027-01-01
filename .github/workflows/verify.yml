@@ -1,0 +1,26 @@
+name: Verify monorepo
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - run: python3 -m pip install -r requirements-dev.txt
+      - run: task verify
+      - run: task up
+      - run: task e2e
+      - name: Verify failure handling
+        run: |
+          docker compose stop inventory-api
+          python3 tests/e2e/check.py --offline
+      - if: always()
+        run: docker compose down
