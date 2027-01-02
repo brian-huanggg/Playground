@@ -1,0 +1,11 @@
+package(default_visibility = ["//domains/commerce/ordering:__subpackages__"])
+
+filegroup(
+    name = "graphql",
+    srcs = ["graphql/schema.graphql"],
+)
+
+filegroup(
+    name = "openapi",
+    srcs = ["openapi/v1/orders.json"],
+)

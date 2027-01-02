@@ -1,6 +1,6 @@
 # 0005. Keycloak as identity provider
 
-Status: Accepted
+Status: Proposed
 
 ## Context
 

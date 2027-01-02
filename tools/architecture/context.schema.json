@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["domain", "name", "owner", "lifecycle", "primary_language", "workloads"],
+  "properties": {
+    "domain": {"$ref": "#/$defs/name"},
+    "name": {"$ref": "#/$defs/name"},
+    "owner": {"type": "string", "pattern": "^[A-Za-z0-9-]+(/[A-Za-z0-9-]+)?$"},
+    "lifecycle": {"enum": ["experimental", "active", "deprecated"]},
+    "primary_language": {"$ref": "#/$defs/name"},
+    "workloads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type", "language"],
+        "properties": {
+          "name": {"$ref": "#/$defs/name"},
+          "type": {"enum": ["service", "worker", "subgraph", "job"]},
+          "language": {"$ref": "#/$defs/name"}
+        }
+      }
+    }
+  },
+  "$defs": {"name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}
+}

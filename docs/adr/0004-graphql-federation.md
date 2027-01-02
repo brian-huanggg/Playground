@@ -1,6 +1,6 @@
 # 0004. GraphQL Federation as the API gateway
 
-Status: Accepted
+Status: Proposed
 
 ## Context
 
@@ -10,7 +10,7 @@ Web, iOS and Android clients need one API across products.
 
 - Cosmo Router (Apache 2.0) serves the supergraph.
 - Each domain exposes a Go subgraph, built with gqlgen, that translates GraphQL to gRPC.
-- Subgraph schemas live in `graphql/acme/<product>/<domain>/`.
+- Subgraph schemas live in `contracts/<domain>/<context>/graphql/`.
 - Clients never call gRPC services directly.
 
 ## Consequences

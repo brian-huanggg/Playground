@@ -6,7 +6,7 @@ proto_library(
         "order_placed.proto",
         "order_service.proto",
     ],
-    strip_import_prefix = "/proto",
-    visibility = ["//visibility:public"],
+    strip_import_prefix = "/contracts/commerce/ordering/protobuf",
+    visibility = ["//domains/commerce/ordering:__subpackages__"],
     deps = ["@protobuf//:timestamp_proto"],
 )
