@@ -13,6 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r tools/architecture/requirements.txt
+      - run: python -m unittest discover -s tools/architecture
       - name: Check architecture boundaries
         run: python3 tools/architecture/check.py
       - run: bazel build //...
@@ -26,6 +31,7 @@ jobs:
         with:
           fetch-depth: 0
       - run: npx --yes @bufbuild/buf@1.76.0 lint
+      - run: npx --yes @bufbuild/buf@1.76.0 build
       - name: Check for breaking changes
         if: github.event_name == 'pull_request'
         run: |

@@ -1,0 +1,4 @@
+PyYAML==6.0.3
+jsonschema==4.26.0
+graphql-core==3.2.6
+openapi-spec-validator==0.7.2

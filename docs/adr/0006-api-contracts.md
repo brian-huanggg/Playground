@@ -10,11 +10,11 @@ Internal services, first-party clients and external partners need different inte
 
 | Contract | Used for | Location |
 |---|---|---|
-| Protobuf | gRPC between services and Kafka events | `proto/acme/<product>/<domain>/v<N>/` |
-| GraphQL SDL | Web, iOS and Android clients | `graphql/acme/<product>/<domain>/` |
-| OpenAPI | REST for external partners | `openapi/acme/<product>/<domain>/v<N>/` |
+| Protobuf | gRPC between services and Kafka events | `contracts/<domain>/<context>/protobuf/<package>/v<N>/` |
+| GraphQL SDL | Web, iOS and Android clients | `contracts/<domain>/<context>/graphql/` |
+| OpenAPI | REST for external partners | `contracts/<domain>/<context>/openapi/v<N>/` |
 
 ## Consequences
 
 - Bazel compiles the Protobuf contracts, and `buf` checks their style and breaking changes.
-- GraphQL and OpenAPI files are not validated in CI yet. Add checks with the first service that uses them.
+- CI parses GraphQL syntax and validates OpenAPI JSON documents. Federation composition and compatibility checks for these protocols remain future work.

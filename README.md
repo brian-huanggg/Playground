@@ -14,34 +14,43 @@ All code, comments and documentation are written in English.
 
 ## Layout
 
-| Path | Contents |
+| Path | Responsibility |
 |---|---|
-| `proto/` | Protobuf contracts for gRPC and Kafka events |
-| `graphql/` | GraphQL subgraph schemas for first-party clients |
-| `openapi/` | OpenAPI contracts for external partners |
-| `platform/` | Capabilities shared by all products |
-| `products/<product>/` | Services, subgraphs and client apps of one product |
-| `libs/<language>/` | Shared libraries |
-| `tools/` | Bazel macros, linters, code generators |
-| `deploy/` | Deployment manifests |
-| `docs/adr/` | Architecture decision records |
+| `apps/<product>/<client>` | Product entry points for commerce and logistics |
+| `domains/<domain>/<context>` | Private implementation, workloads, data and deployment defaults |
+| `contracts/<domain>/<context>` | Versioned interfaces owned by the matching context |
+| `platform/` | Shared capabilities such as identity and routing |
+| `libs/<language>/` | Reusable technical libraries without business rules |
+| `infrastructure/environments/` | Environment configuration and deployment overrides |
+| `tools/architecture/` | Context schema, dependency checks and regression tests |
+| `docs/adr/` | [Dependency policy](docs/adr/0002-repository-layout.md) and design decisions |
 
-## Commands
+## Verify locally
 
-Install [Bazelisk](https://github.com/bazelbuild/bazelisk) and [Buf](https://buf.build/docs/installation).
+Install Bazelisk as `bazel`, Buf 1.76.0 and Python 3.11+.
+Run from the repository root in a virtual environment.
 
-```bash
+```sh
+python3 -m pip install -r tools/architecture/requirements.txt
+python3 -m unittest discover -s tools/architecture
+python3 tools/architecture/check.py
+buf lint
+buf build
 bazel build //...
 ```
 
-```bash
-buf lint
-```
+CI also compares Protobuf against the PR base when it has a Buf module.
+Bazel currently builds contract descriptors and file groups. The Python suite
+runs separately. CI accepts Bazel's no-tests exit code until workload tests exist.
 
-```bash
-python3 tools/architecture/check.py
-```
+## Add a bounded context
 
-## Status
-
-Skeleton only. No services are implemented yet.
+1. Follow [Ordering](domains/commerce/ordering/README.md). Create a snake_case
+   domain/context pair, a private BUILD.bazel and context.yaml.
+2. Add explicit CODEOWNERS lines for the context and any matching contract
+   directory. Use the same GitHub login or organization/team as the metadata.
+3. Publish only required protocols. Register each protobuf module in buf.yaml,
+   use its root as strip_import_prefix and grant consumers explicit visibility.
+4. Register each workloads/<name> directory with name, type and language.
+   Keep native tooling, tests and deployment defaults with the context.
+5. Run the checks above. Review data ownership and compatibility for non-Proto APIs.
