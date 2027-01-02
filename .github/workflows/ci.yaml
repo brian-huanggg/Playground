@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check architecture boundaries
+        run: python3 tools/architecture/check.py
       - run: bazel build //...
       # Exit code 4 means the build succeeded but there are no test targets yet.
       - run: bazel test //... || [ $? -eq 4 ]

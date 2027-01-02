@@ -2,7 +2,10 @@ load("@protobuf//bazel:proto_library.bzl", "proto_library")
 
 proto_library(
     name = "order_proto",
-    srcs = ["order_placed.proto"],
+    srcs = [
+        "order_placed.proto",
+        "order_service.proto",
+    ],
     strip_import_prefix = "/proto",
     visibility = ["//visibility:public"],
     deps = ["@protobuf//:timestamp_proto"],

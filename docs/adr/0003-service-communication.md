@@ -8,7 +8,7 @@ Services are written in different languages and need both synchronous calls and 
 
 ## Decision
 
-- Synchronous calls use gRPC.
+- Synchronous calls between services use gRPC. Clients never call gRPC directly (ADR 0004).
 - Asynchronous events use Kafka.
 - Both are defined in `proto/acme/<product>/<domain>/v<N>/`.
 - `buf` checks style and breaking changes. A breaking change needs a new version.

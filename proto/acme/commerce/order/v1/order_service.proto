@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package acme.commerce.order.v1;
+
+// Internal synchronous API. Clients reach it through the GraphQL subgraph.
+service OrderService {
+  rpc GetOrder(GetOrderRequest) returns (GetOrderResponse);
+}
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message GetOrderResponse {
+  Order order = 1;
+}
+
+message Order {
+  string order_id = 1;
+  string status = 2;
+}

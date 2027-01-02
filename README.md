@@ -16,7 +16,9 @@ All code, comments and documentation are written in English.
 
 | Path | Contents |
 |---|---|
-| `proto/` | Protobuf contracts, the source of truth between services |
+| `proto/` | Protobuf contracts for gRPC and Kafka events |
+| `graphql/` | GraphQL subgraph schemas for first-party clients |
+| `openapi/` | OpenAPI contracts for external partners |
 | `platform/` | Capabilities shared by all products |
 | `products/<product>/` | Services, subgraphs and client apps of one product |
 | `libs/<language>/` | Shared libraries |
@@ -34,6 +36,10 @@ bazel build //...
 
 ```bash
 buf lint
+```
+
+```bash
+python3 tools/architecture/check.py
 ```
 
 ## Status
