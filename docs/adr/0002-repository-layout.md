@@ -9,6 +9,9 @@ Several products share platform capabilities and must evolve independently.
 ## Decision
 
 - Top level: `proto/`, `graphql/`, `openapi/`, `platform/`, `products/<product>/`, `libs/<language>/`.
+- `libs/<language>/<capability>/` holds technical code used across products, such as logging, auth or
+  telemetry. It contains no business logic.
+- Code shared only within one product lives in `products/<product>/libs/<language>/`.
 - Directory names use `snake_case`, because hyphens are invalid in Python and Java packages.
 - A product may depend on `libs/`, `proto/` and the public interfaces of `platform/`.
 - A product never imports code from another product; they talk over gRPC or events.
