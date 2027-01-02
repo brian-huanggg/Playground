@@ -1,0 +1,12 @@
+load("@protobuf//bazel:proto_library.bzl", "proto_library")
+
+proto_library(
+    name = "order_proto",
+    srcs = [
+        "order_placed.proto",
+        "order_service.proto",
+    ],
+    strip_import_prefix = "/contracts/commerce/ordering/protobuf",
+    visibility = ["//domains/commerce/ordering:__subpackages__"],
+    deps = ["@protobuf//:timestamp_proto"],
+)

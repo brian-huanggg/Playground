@@ -1,0 +1,5 @@
+module(name = "playground")
+
+# Language rule sets are added together with the first service that needs them.
+bazel_dep(name = "protobuf", version = "37.1")
+bazel_dep(name = "rules_proto", version = "7.1.0")

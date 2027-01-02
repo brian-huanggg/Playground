@@ -1,0 +1,6 @@
+package(default_visibility = ["//visibility:private"])
+
+filegroup(
+    name = "context",
+    srcs = ["context.yaml"],
+)
