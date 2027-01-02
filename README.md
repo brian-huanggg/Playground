@@ -53,4 +53,5 @@ runs separately. CI accepts Bazel's no-tests exit code until workload tests exis
    use its root as strip_import_prefix and grant consumers explicit visibility.
 4. Register each workloads/<name> directory with name, type and language.
    Keep native tooling, tests and deployment defaults with the context.
-5. Run the checks above. Review data ownership and compatibility for non-Proto APIs.
+5. Register the context in `release-please-config.json` ([releasing](docs/releasing.md)).
+6. Run the checks above. Review data ownership and compatibility for non-Proto APIs.
