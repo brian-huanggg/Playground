@@ -17,5 +17,5 @@ Several products share platform capabilities and must evolve independently.
 
 ## Consequences
 
-- Bazel targets are private by default. A package must not widen `visibility` beyond its product, except for contracts in `proto/` and published `platform/` interfaces.
+- Bazel targets are private by default. A package must not widen `visibility` beyond its product, except for contracts in `proto/`, published `platform/` interfaces and shared targets in `libs/`, which may be visible to `platform/` and `products/`.
 - `CODEOWNERS` assigns review responsibility.
