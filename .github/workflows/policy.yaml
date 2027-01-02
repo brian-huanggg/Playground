@@ -1,0 +1,54 @@
+name: policy
+
+on:
+  pull_request:
+    # "edited" re-checks the title after it changes.
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the title that becomes the squash commit
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: tools/git/check_commit_message.sh --title "$TITLE"
+
+  branch-name:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          BRANCH: ${{ github.head_ref }}
+        run: tools/git/check_branch_name.sh "$BRANCH"
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 git --redact --no-banner .
+
+  tooling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s tools/git
+      - run: python3 -m unittest discover -s tools/flags
+      - run: python3 tools/flags/check.py

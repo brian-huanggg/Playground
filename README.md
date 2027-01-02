@@ -23,7 +23,11 @@ All code, comments and documentation are written in English.
 | `libs/<language>/` | Reusable technical libraries without business rules |
 | `infrastructure/environments/` | Environment configuration and deployment overrides |
 | `tools/architecture/` | Context schema, dependency checks and regression tests |
+| `tools/flags/` | Feature flag checks |
+| `tools/git/` | Branch name and commit message checks |
 | `docs/adr/` | [Dependency policy](docs/adr/0002-repository-layout.md) and design decisions |
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for hooks, naming, feature flags and releases.
 
 ## Verify locally
 
@@ -53,4 +57,5 @@ runs separately. CI accepts Bazel's no-tests exit code until workload tests exis
    use its root as strip_import_prefix and grant consumers explicit visibility.
 4. Register each workloads/<name> directory with name, type and language.
    Keep native tooling, tests and deployment defaults with the context.
-5. Run the checks above. Review data ownership and compatibility for non-Proto APIs.
+5. Register the context in `release-please-config.json`.
+6. Run the checks above. Review data ownership and compatibility for non-Proto APIs.
