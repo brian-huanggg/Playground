@@ -1,0 +1,21 @@
+# Install once per clone: lefthook install
+min_version: 2.0.0
+assert_lefthook_installed: true
+
+pre-commit:
+  jobs:
+    - name: secrets
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+    - name: branch-name
+      run: tools/git/check_branch_name.sh
+
+commit-msg:
+  jobs:
+    - name: conventional-commit
+      run: tools/git/check_commit_message.sh {1}
+
+pre-push:
+  jobs:
+    - name: branch-name
+      run: tools/git/check_branch_name.sh --pre-push
+      use_stdin: true
