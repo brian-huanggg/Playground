@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package commerce.ordering.v1;
+
+option go_package = "github.com/brian-huanggg/Playground/contracts/commerce/ordering/protobuf/v1;orderingv1";
+
+service OrderService {
+  rpc GetOrder(GetOrderRequest) returns (Order);
+}
+
+message GetOrderRequest {
+  string id = 1;
+}
+
+message Order {
+  string id = 1;
+  string status = 2;
+}

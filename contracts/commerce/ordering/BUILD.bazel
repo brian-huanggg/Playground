@@ -1,0 +1,7 @@
+package(default_visibility = ["//visibility:private"])
+
+filegroup(
+    name = "schemas",
+    srcs = glob(["**/*.proto", "**/*.graphql", "**/*.json"]),
+    visibility = ["//domains/commerce/ordering:__subpackages__"],
+)

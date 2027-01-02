@@ -1,0 +1,8 @@
+{
+  "domain": "commerce",
+  "name": "ordering",
+  "owner": "example-commerce-team",
+  "lifecycle": "example",
+  "primary_language": "go",
+  "workloads": []
+}

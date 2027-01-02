@@ -1,9 +1,23 @@
 # Playground
 
-這個專案用來探索如何在同一個 Monorepo 中開發與維護多語言微服務。
+A domain-first microservices scaffold. Start with [the architecture decisions](docs/adr/0001_monorepo.md) and [the ordering example](domains/commerce/ordering/README.md).
 
-## 設計方向
+## Verify
 
-- 依業務領域組織服務，明確劃分資料所有權。
-- 以 API 與事件契約定義服務之間的互動。
-- 保留各語言的原生工具鏈，讓每個服務都能獨立建置、測試與部署。
+Run these commands in a checkout with Python 3.11+ and Bazelisk on PATH.
+
+```sh
+python3 tools/architecture/check.py
+bazel build //...
+```
+
+The example packages contract sources and metadata. It does not run a service or generate SDKs yet. Introduce language rules, dependency locks and compilation tests with the first workload in each language.
+
+## Add a context
+
+1. Copy the matching domains and contracts example directories under a new domain/context pair. Replace example identifiers, owner, package names and Bazel labels.
+2. Keep only needed protocols. Grant each consumer explicit access to contract targets. Keep implementations private.
+3. Add workload entry points, native manifests, tests and deployment defaults beside the owning context. Register workloads in context.yaml.
+4. Run the checks above. Review schema compatibility and data ownership before publishing.
+
+Use English for all repository content and snake_case for repository paths. Follow native conventions for language packages and deployment identifiers.
