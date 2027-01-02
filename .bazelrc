@@ -1,0 +1,11 @@
+common --enable_platform_specific_config
+
+build --incompatible_strict_action_env
+test --test_output=errors
+
+# C++17 is the minimum required by protobuf.
+build:linux --cxxopt=-std=c++17 --host_cxxopt=-std=c++17
+build:macos --cxxopt=-std=c++17 --host_cxxopt=-std=c++17
+
+# Machine-local overrides (not committed).
+try-import %workspace%/user.bazelrc

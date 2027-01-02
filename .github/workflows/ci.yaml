@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  bazel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bazel build //...
+      # Exit code 4 means the build succeeded but there are no test targets yet.
+      - run: bazel test //... || [ $? -eq 4 ]
+
+  proto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: npx --yes @bufbuild/buf@1.76.0 lint
+      - name: Check for breaking changes
+        if: github.event_name == 'pull_request'
+        run: |
+          base="origin/${{ github.base_ref }}"
+          if git cat-file -e "$base:buf.yaml" 2>/dev/null; then
+            npx --yes @bufbuild/buf@1.76.0 breaking --against ".git#ref=$base"
+          else
+            echo "No contracts on the base branch yet; skipping."
+          fi

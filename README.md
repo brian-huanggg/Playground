@@ -1,9 +1,41 @@
 # Playground
 
-這個專案用來探索如何在同一個 Monorepo 中開發與維護多語言微服務。
+A learning template that simulates an enterprise monorepo: several products, polyglot
+microservices (Go, Java, Python, C++, TypeScript), Bazel, gRPC and GraphQL Federation.
 
-## 設計方向
+All code, comments and documentation are written in English.
 
-- 依業務領域組織服務，明確劃分資料所有權。
-- 以 API 與事件契約定義服務之間的互動。
-- 保留各語言的原生工具鏈，讓每個服務都能獨立建置、測試與部署。
+## Design principles
+
+- Organize services by business domain with clear data ownership.
+- Define interactions between services with API and event contracts.
+- Keep each language's native tooling usable alongside Bazel, so every service can be
+  built, tested and deployed on its own.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `proto/` | Protobuf contracts, the source of truth between services |
+| `platform/` | Capabilities shared by all products |
+| `products/<product>/` | Services, subgraphs and client apps of one product |
+| `libs/<language>/` | Shared libraries |
+| `tools/` | Bazel macros, linters, code generators |
+| `deploy/` | Deployment manifests |
+| `docs/adr/` | Architecture decision records |
+
+## Commands
+
+Install [Bazelisk](https://github.com/bazelbuild/bazelisk) and [Buf](https://buf.build/docs/installation).
+
+```bash
+bazel build //...
+```
+
+```bash
+buf lint
+```
+
+## Status
+
+Skeleton only. No services are implemented yet.
